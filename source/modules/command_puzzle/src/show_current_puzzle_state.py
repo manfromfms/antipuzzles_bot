@@ -67,7 +67,7 @@ async def show_current_puzzle_state(message: telegram.Message, user: User):
     keyboard = telegram.InlineKeyboardMarkup(rows)         
                
     # Send PNG image
-    msg = await message.chat.send_photo(buffer, caption=f'{'⚪' if board.turn == chess.WHITE else '⬛'} *' + Translation('Find the best move for').translate(message.from_user.language_code) + f' ' + Translation('white' if board.turn == chess.WHITE else 'black').translate(message.from_user.language_code) + f'* {'⬜' if board.turn == chess.WHITE else '⚫'}', reply_markup=keyboard, parse_mode='markdown')
+    msg = await message.chat.send_photo(buffer, caption=f'{'⚪' if board.turn == chess.WHITE else '⬛'} *' + Translation('Find the best move for').translate(message.from_user.language_code) + f' ' + Translation('white' if board.turn == chess.WHITE else 'black').translate(message.from_user.language_code) + f'* {'⬜' if board.turn == chess.WHITE else '⚫'}\n\n🟩 *' + Translation('Previous Puzzles').translate(message.from_user.language_code) + f'* ', reply_markup=keyboard, parse_mode='markdown')
 
     if file_id is None and len(msg.photo) > 0:
         add_file_id(connection, board.fen(), msg.photo[0].file_id)
